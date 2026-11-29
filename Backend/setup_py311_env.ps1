@@ -27,21 +27,14 @@ function Get-Python311Path {
 
 $py311 = Get-Python311Path
 if (-not $py311) {
-    Write-Host "Python 3.11 chua co. Thu cai bang Chocolatey..."
+    Write-Host "Loading choco..."
     if (Get-Command choco -ErrorAction SilentlyContinue) {
         choco install python311 -y --no-progress
         $py311 = Get-Python311Path
     }
 }
 
-if (-not $py311) {
-    Write-Host "Khong the tu dong cai Python 3.11."
-    Write-Host "Hay cai thu cong tai: https://www.python.org/downloads/release/python-3119/"
-    Write-Host "Sau do chay lai script nay."
-    exit 1
-}
 
-Write-Host "Dung Python: $py311"
 
 if (-not (Test-Path $VenvPath)) {
     & $py311 -m venv $VenvPath
@@ -49,12 +42,11 @@ if (-not (Test-Path $VenvPath)) {
 
 $venvPython = Join-Path $VenvPath "Scripts/python.exe"
 if (-not (Test-Path $venvPython)) {
-    throw "Khong tao duoc venv tai: $VenvPath"
+    throw "Fail: $VenvPath"
 }
 
 & $venvPython -m pip install --upgrade pip setuptools wheel
 & $venvPython -m pip install -r Backend/requirements-ml.txt
 
-Write-Host "Setup hoan tat. Dung interpreter: $venvPython"
-Write-Host "Kiem tra nhanh:"
+Write-Host "Completed set up: $venvPython"
 & $venvPython -c "import tensorflow as tf; print('tensorflow', tf.__version__)"
