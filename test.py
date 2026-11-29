@@ -7,13 +7,11 @@ df.columns = ['year', 'sea_level_mm', 'uncertainty_1', 'uncertainty_2']
 # split year and month
 df['year_int'] = df['year'].astype(int)
 df['month_fraction'] = df['year'] - df['year_int']
-df['month'] = (df['month_fraction'] * 12 + 1).astype(int)  # +1 vì tháng bắt đầu từ 1
+df['month'] = (df['month_fraction'] * 12 + 1).astype(int)  # +1 
 df['date'] = pd.to_datetime(dict(year=df['year_int'], month=df['month'], day=1))
 
 # res
 print(df[['date', 'sea_level_mm']].head())
-
-
 # plot
 plt.figure(figsize=(10, 5))
 plt.plot(df['date'], df['sea_level_mm'], label='Sea Level (mm)', color='blue')
